@@ -66,3 +66,10 @@ Before adopting a final palette, the founder should approve:
 ## 6. Overall recommendation
 
 **Do not change colors yet.** First decide whether the current pale green/blue are genuinely Khdm brand colors or inherited template colors. The current palette can be organized into semantic tokens, but the exact brand direction should not be guessed.
+
+
+## 7. Palette options report
+
+A separate comparison has now been prepared for founder review: [COLOR_PALETTE_OPTIONS_v0.1.md](./COLOR_PALETTE_OPTIONS_v0.1.md). It compares three directions, provides proposed semantic HEX tokens, calculated contrast ratios for representative pairs, RTL/LTR QA requirements, and an implementation plan. Its recommended candidate is Option B (Navy–Teal–Amber), but this is **not** an approved brand decision.
+
+**Execution gate remains unchanged:** no Webflow variables, styles, pages, or publishing settings may be changed until the founder explicitly approves implementation.
