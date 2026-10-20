@@ -103,3 +103,44 @@ The founder explicitly confirmed that **the current Khdm product source is Webfl
 Continue a read-only Webflow audit by inspecting available page details, CMS collections/fields/items, forms, assets, and integrations where the connector supports it. Produce an evidence-backed page-by-page checklist and distinguish **Present / Partial / Missing / Unverified**. Do not change page settings, content, locale, domain, custom code, integrations, or publication state. Do not publish.
 
 This section supersedes the earlier request for a Lovable project URL: the founder has confirmed Webflow-only as the current source.
+
+
+## Additional read-only inspection results — 2026-10-20
+
+### CMS, forms, scripts, and page content
+
+- **CMS collections:** The site exposes one CMS collection, `Blog Posts`. No collections for service providers, professional service listings, courses, lessons, learners, projects, businesses, or investor inquiries were returned.
+- **Forms:** Webflow `list_forms` returned zero form definitions. Form submissions were intentionally not queried because they may contain personal data.
+- **Custom code/scripts:** No registered scripts were returned. Site-level freeform head and footer code blocks were both empty.
+- **Homepage element tree:** The hero copy describes an Arabic professional-services platform. The primary “ابدأ الآن” button is configured to open an external URL on a `manus.computer` domain in a new tab. This destination is a material integration/ownership dependency and must be verified by the founder before the site is treated as a working product entry point. The destination was read only; it was not opened or changed.
+- **Services page element tree:** The visible page heading is “Services”; supporting copy and service cards explicitly promote “Expert Cleaning”, “Home Cleaning”, “Recurrent Cleaning”, “Office Cleaning”, and “General Cleaning”. This is direct evidence that the Services page still contains cleaning-template content rather than the professional service categories described in the Khdm PRD.
+- **Page metadata:** The site has a single Blog Posts collection and the page inventory contains template utility pages. This is not proof that no external services exist, but no evidence of marketplace data structures or transaction flows was found in the inspected Webflow surfaces.
+
+### Revised evidence-based classification
+
+| Capability | Classification after inspection | Basis |
+|---|---|---|
+| Brand/marketing homepage | Present | Homepage element tree contains Khdm Arabic headline and professional-services description |
+| Services content aligned to Khdm marketplace | Partial / currently misaligned | Services page contains English cleaning-service copy and cleaning offerings |
+| Primary homepage CTA routing | Present but dependency unverified | CTA opens external `manus.computer` URL; destination ownership and purpose unknown |
+| CMS for blog posts | Present | One `Blog Posts` collection |
+| CMS for service listings/providers | Not evidenced; likely missing from current Webflow CMS | Only Blog Posts collection returned; external data source remains unverified |
+| Webflow forms | Missing from current Webflow form inventory | Zero form definitions returned |
+| Site-level custom scripts | Missing from current Webflow script inventory | Zero registered scripts and empty site head/footer code |
+| Course/lesson/learner schema | Not evidenced; likely missing from current Webflow CMS | No relevant CMS collections returned |
+| Project-sale/equity/investor schema | Not evidenced; likely missing from current Webflow CMS | No relevant CMS collections returned |
+| Private authenticated user dashboards and access control | Unverified | Cannot infer security/auth absence solely from Webflow CMS inventory |
+| Payments, video hosting, translation, certificates | Unverified | No connected vendor or implementation evidence inspected in this pass |
+
+### Prioritized findings
+
+1. **P0 — Verify homepage CTA destination.** Confirm whether the external `manus.computer` URL is the intended current app, a temporary prototype, or obsolete. Do not assume it is safe/current; no link was opened.
+2. **P1 — Services page mismatch.** The Services page currently presents cleaning services, conflicting with Khdm's professional-services marketplace positioning.
+3. **P1 — No marketplace CMS evidence.** The only returned collection is Blog Posts. Provider/service listings, courses, and dealflow have no visible CMS structure in the inspected site.
+4. **P1 — No Webflow form definitions.** Lead capture or service/investor inquiry paths are not evidenced by Webflow forms; an external form/backend remains possible but unverified.
+5. **P2 — Localization and domain metadata.** Confirm intended locale, timezone, and domain before a launch-readiness decision.
+6. **P2 — Legal-page content review.** Privacy and Terms pages exist but require content and jurisdiction review; their existence does not establish legal adequacy.
+
+### Audit boundary
+
+This was a read-only metadata and element-tree inspection. No form submissions, customer records, or private data were retrieved. No content, link, code, locale, domain, integration, CMS item, or publishing setting was changed. The report is an evidence-based gap assessment, not a security penetration test or full external-destination audit.
