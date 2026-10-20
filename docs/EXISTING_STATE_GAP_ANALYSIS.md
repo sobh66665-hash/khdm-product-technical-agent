@@ -63,3 +63,43 @@ The connected Webflow account exposes one site named **خدمة** (`khdm`), but 
 ## Next safe action
 
 Once the actual app source is identified, inspect project metadata and source files read-only, then produce a line-by-line **Existing / Partial / Missing / Unverified** matrix against PRD v0.1. No production changes, publishing, payments configuration, or external communication are authorized by this report.
+
+
+---
+
+## Founder clarification and scope correction — 2026-10-20
+
+The founder explicitly confirmed that **the current Khdm product source is Webflow only**. The earlier possibility that a separate Lovable app might exist should not be treated as an outstanding source-location question. For the current audit, Webflow is the only identified product source.
+
+### Updated product-state conclusion
+
+- **FACT:** The current identified implementation is the Webflow site described in this report.
+- **FACT:** The site inventory contains 14 pages, including the home page, Services, About, Contact, Blog, Privacy Policy, Terms & Conditions, and template utility pages.
+- **FACT:** Several pages retain SEO metadata referencing the “Cleaners” Webflow template.
+- **FACT:** Site metadata reports no custom domains, primary English locale disabled, no secondary locales, and timezone `Asia/Manila`.
+- **FACT:** The connected Webflow metadata does not establish the existence of marketplace application functionality such as user accounts, provider dashboards, course purchases, secure learner video access, project-sale workflows, or a confidential investor room.
+- **ASSESSMENT:** Based on the available evidence, the current Webflow source is best classified as a marketing-site/template implementation, not a verified full marketplace implementation.
+- **UNVERIFIED:** Page visual content, forms and their destinations, CMS records and collection schemas, custom code, integrations, hosting/publication state, authentication, payment processing, data storage, security controls, and real visitor journeys were not exhaustively inspected in this read-only pass. Do not mark these as definitely missing until their relevant Webflow/CMS/integration surfaces are checked.
+
+### Revised gap matrix
+
+| Requirement area | Current classification | Evidence / next check |
+|---|---|---|
+| Marketing landing page | Present | Home page and brand-oriented SEO metadata are listed |
+| Services marketplace search and provider listings | Unverified / not evidenced | Inspect page content, CMS collections and forms; current page inventory alone does not show a working marketplace |
+| Provider registration and dashboard | Unverified / not evidenced | Inspect forms, auth/integrations and any external app destinations |
+| Paid courses, lessons and learner progress | Unverified / not evidenced | No course-specific pages appear in the returned page inventory; inspect CMS and integrations before declaring absent |
+| Checkout and paid-media access control | Unverified / not evidenced | Inspect payment integrations and access-protection mechanism |
+| Instructor grading and certificate verification | Unverified / not evidenced | No supporting implementation evidence found in the inspected metadata |
+| Project sale / equity listings | Unverified / not evidenced | Inspect CMS and custom integrations for listing and inquiry workflows |
+| Confidential investor due diligence | Unverified / not evidenced | Requires evidence of authenticated access grants, private file storage and access logs |
+| Arabic / English application UX and RTL | Gap indicated in site settings | Primary English locale is reported disabled and no secondary locale is returned; inspect Designer/localization settings before final conclusion |
+| Legal/policy pages | Pages present; content not validated | Privacy Policy and Terms & Conditions exist, but their text and legal suitability have not been reviewed |
+| Domain and launch readiness | Not established | No custom domain returned; current public/live status was not proven by this metadata query |
+| Database, backups, monitoring and audit logs | Unverified | Determine whether external systems are connected and inspect them read-only |
+
+### Next safe execution step
+
+Continue a read-only Webflow audit by inspecting available page details, CMS collections/fields/items, forms, assets, and integrations where the connector supports it. Produce an evidence-backed page-by-page checklist and distinguish **Present / Partial / Missing / Unverified**. Do not change page settings, content, locale, domain, custom code, integrations, or publication state. Do not publish.
+
+This section supersedes the earlier request for a Lovable project URL: the founder has confirmed Webflow-only as the current source.
