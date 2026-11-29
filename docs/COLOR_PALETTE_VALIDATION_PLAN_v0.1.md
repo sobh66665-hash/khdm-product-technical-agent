@@ -81,3 +81,39 @@ This is a proposed token map only. It must not be written into Webflow before a 
 **Completed:** Option B selected as preferred direction; proposal and plan documented.  
 **Pending:** Actual rendered RTL/LTR QA, logo review, full hard-coded-color mapping, and any implementation. These require access to a suitable preview/testing path.  
 **Webflow:** No changes made; no publish performed.
+
+
+## 7. Preliminary WCAG contrast calculation — 2026-11-29
+
+**Method:** WCAG relative luminance, sRGB linearization, and contrast ratio `(Llighter + 0.05) / (Ldarker + 0.05)`. These are token-pair calculations only; they do not constitute rendered-component or full accessibility sign-off.
+
+| Foreground / background | Ratio | Preliminary result |
+|---|---:|---|
+| Primary `#17324D` / white `#FFFFFF` | 13.13:1 | Passes 4.5:1 normal-text threshold |
+| Primary `#17324D` / subtle `#E7EEF5` | 11.22:1 | Passes 4.5:1 |
+| Hover `#10263A` / white | 15.44:1 | Passes 4.5:1 |
+| Primary text `#18212B` / white | 16.26:1 | Passes 4.5:1 |
+| Primary text `#18212B` / subtle | 13.90:1 | Passes 4.5:1 |
+| Muted text `#56616D` / white | 6.31:1 | Passes 4.5:1 |
+| Muted text `#56616D` / subtle | 5.40:1 | Passes 4.5:1 |
+| Link/info `#155E75` / white | 7.27:1 | Passes 4.5:1 |
+| Link/info `#155E75` / subtle | 6.21:1 | Passes 4.5:1 |
+| Success `#166534` / white | 7.13:1 | Passes 4.5:1 |
+| Warning `#92400E` / white | 7.09:1 | Passes 4.5:1 |
+| Danger `#B42318` / white | 6.57:1 | Passes 4.5:1 |
+| White button label / primary | 13.13:1 | Passes 4.5:1 |
+| White button label / hover | 15.44:1 | Passes 4.5:1 |
+| Dark text `#18212B` / accent `#D9A441` | 7.23:1 | Passes 4.5:1 |
+| Border `#D5DCE3` / white | 1.38:1 | Does not meet 3:1 non-text threshold when used alone as a meaningful boundary |
+| Accent `#D9A441` / white | 2.25:1 | Does not meet 3:1 non-text threshold; do not use alone as a meaningful control boundary or white-text background |
+
+### Interpretation and limits
+
+- The tested text pairs above pass the WCAG AA 4.5:1 normal-text contrast threshold.
+- Accent `#D9A441` is suitable as a decorative accent with dark foreground text, but not as white small-text background or as the sole contrast boundary for an interactive component on white.
+- Border `#D5DCE3` is too subtle to serve alone as the only meaningful boundary against white; use an additional shape, label, icon, or stronger border where the boundary conveys information.
+- Focus `#155E75` against white is 7.27:1, but focus visibility must still be checked against every adjacent component/surface and in the actual focus-ring geometry.
+- These calculations do not validate placeholders, disabled states, badges, selected states, hover/focus/active states, error fields, gradients, images, opacity, or any rendered component unless its exact foreground/background pair is listed above.
+- RTL/LTR rendering, keyboard order, logo compatibility, visual regression, and the full hard-coded-color inventory remain pending.
+
+**Status:** Preliminary token-pair contrast calculation documented. This is not final WCAG conformance approval and does not authorize Webflow changes or publishing.
